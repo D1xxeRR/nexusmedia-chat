@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0c081a;
+    color: #f0ecf9;
+  }
+  ::selection {
+    background: rgba(168, 85, 247, 0.35);
+    color: #fff;
+  }
+  /* Custom scrollbar */
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(168,85,247,0.35), rgba(6,182,212,0.35));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(168,85,247,0.55), rgba(6,182,212,0.55));
+  }
+}
+
+@layer components {
+  /* ── Glass surface ─────────────────────────────────── */
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .glass-strong {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── Gradient text ─────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, #c4b5fd 0%, #f0abfc 40%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-text-warm {
+    background: linear-gradient(135deg, #fbbf24 0%, #fb7185 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ── Gradient buttons ──────────────────────────────── */
+  .btn-aurora {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #7b3fff 0%, #ec4899 100%);
+    box-shadow: 0 10px 30px -10px rgba(168,85,247,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-aurora:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -10px rgba(236,72,153,0.6), inset 0 1px 0 rgba(255,255,255,0.25);
+    filter: brightness(1.08);
+  }
+  .btn-aurora:active { transform: translateY(0); }
+  .btn-aurora::before {
+    content: "";
+    position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+    background-size: 200% 100%;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-aurora:hover::before { opacity: 1; animation: shimmer 1.5s linear infinite; }
+
+  .btn-ghost-aurora {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: #f0ecf9;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost-aurora:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(168,85,247,0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(168,85,247,0.4);
+  }
+
+  /* ── Aurora background layer ──────────────────────── */
+  .aurora-bg {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(168,85,247,0.22), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 85% 30%, rgba(236,72,153,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(6,182,212,0.20), transparent 60%),
+      linear-gradient(135deg, #0a0613 0%, #120d1f 60%, #0c081a 100%);
+  }
+
+  /* ── Input styling ────────────────────────────────── */
+  .input-aurora {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.7rem;
+    padding: 0.7rem 0.95rem;
+    color: #f0ecf9;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .input-aurora:focus {
+    border-color: rgba(168,85,247,0.6);
+    background: rgba(255,255,255,0.05);
+    box-shadow: 0 0 0 4px rgba(168,85,247,0.12);
+  }
+  .input-aurora::placeholder { color: rgba(240,236,249,0.35); }
+
+  /* ── Auth card glow ───────────────────────────────── */
+  .auth-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(26,21,48,0.85) 0%, rgba(18,13,31,0.9) 100%);
+    backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.4rem;
+    box-shadow:
+      0 25px 60px -20px rgba(0,0,0,0.6),
+      0 0 80px -30px rgba(168,85,247,0.3);
+  }
+  .auth-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.4), transparent 40%, rgba(6,182,212,0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ── Chat bubble override ─────────────────────────── */
+  .chat-bubble {
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .chat-end .chat-bubble {
+    background: linear-gradient(135deg, rgba(82,38,180,0.75) 0%, rgba(126,58,195,0.7) 100%) !important;
+    color: rgba(240,236,249,0.92) !important;
+    border-color: rgba(168,85,247,0.2) !important;
+  }
+  .chat-start .chat-bubble {
+    background: rgba(255,255,255,0.05) !important;
+    color: #f0ecf9 !important;
+    backdrop-filter: blur(8px);
+  }
+
+  /* ── Orbiting ring accent ─────────────────────────── */
+  .orbit-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(168,85,247,0.6);
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .mask-radial-fade {
+    mask-image: radial-gradient(circle at center, #000 40%, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 40%, transparent 70%);
+  }
+}
